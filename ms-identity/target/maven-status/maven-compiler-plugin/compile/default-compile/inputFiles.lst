@@ -1,0 +1,10 @@
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\application\service\ClienteService.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\domain\Cliente.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\domain\Persona.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\adapter\input\web\ApiExceptionHandler.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\adapter\input\web\ClienteController.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\adapter\output\persistence\ClienteRepositoryAdapter.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\adapter\output\persistence\SpringClienteRepository.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\messaging\ClienteEvent.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\infrastructure\messaging\ClienteProducer.java
+C:\Users\57314\OneDrive\Documents\NetBeansProjects\Devsu\ms-identity\src\main\java\com\devsu\identity\MsIdentityApplication.java

@@ -1,0 +1,10 @@
+com\devsu\identity\MsIdentityApplication.class
+com\devsu\identity\infrastructure\adapter\input\web\ClienteController.class
+com\devsu\identity\domain\Persona.class
+com\devsu\identity\infrastructure\adapter\output\persistence\ClienteRepositoryAdapter.class
+com\devsu\identity\infrastructure\adapter\output\persistence\SpringClienteRepository.class
+com\devsu\identity\infrastructure\messaging\ClienteEvent.class
+com\devsu\identity\application\service\ClienteService.class
+com\devsu\identity\domain\Cliente.class
+com\devsu\identity\infrastructure\messaging\ClienteProducer.class
+com\devsu\identity\infrastructure\adapter\input\web\ApiExceptionHandler.class

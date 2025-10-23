@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  identity-db:
+    image: postgres:15
+    container_name: identity-db
+    environment:
+      POSTGRES_DB: ms_identity
+      POSTGRES_USER: ms_identity_user
+      POSTGRES_PASSWORD: ms_identity_pass
+    ports:
+      - "5433:5432"
+
+  account-db:
+    image: postgres:15
+    container_name: account-db
+    environment:
+      POSTGRES_DB: ms_account
+      POSTGRES_USER: ms_account_user
+      POSTGRES_PASSWORD: ms_account_pass
+    ports:
+      - "5434:5432"
+
+  ms-identity:
+    build:
+      context: ../ms-identity
+      dockerfile: Dockerfile
+    container_name: ms-identity
+    depends_on:
+      - identity-db
+      - kafka
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://identity-db:5432/ms_identity
+      SPRING_DATASOURCE_USERNAME: ms_identity_user
+      SPRING_DATASOURCE_PASSWORD: ms_identity_pass
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+  ms-account:
+    build:
+      context: ../ms-account
+      dockerfile: Dockerfile
+    container_name: ms-account
+    depends_on:
+      - account-db
+      - kafka
+      - ms-identity
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://account-db:5432/ms_account
+      SPRING_DATASOURCE_USERNAME: ms_account_user
+      SPRING_DATASOURCE_PASSWORD: ms_account_pass
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092

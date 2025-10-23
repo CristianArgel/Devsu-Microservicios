@@ -1,0 +1,42 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-account
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/ms_account
+    username: ms_account_user
+    password: ms_account_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: false
+
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: ms-account-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*" 
+        spring.json.value.default.type: com.devsu.account.infrastructure.messaging.ClienteEvent
+
+app:
+  kafka:
+    topic: cliente.events
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info

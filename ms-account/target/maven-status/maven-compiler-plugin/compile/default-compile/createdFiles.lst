@@ -1,0 +1,17 @@
+com\devsu\account\infrastructure\adapter\output\persistence\CuentaRepository.class
+com\devsu\account\application\service\ReporteService.class
+com\devsu\account\infrastructure\adapter\input\web\ApiExceptionHandler.class
+com\devsu\account\MsAccountApplication.class
+com\devsu\account\application\service\SaldoNoDisponibleException.class
+com\devsu\account\domain\ClienteView.class
+com\devsu\account\infrastructure\adapter\input\web\MovimientoController$MovimientoReq.class
+com\devsu\account\application\service\MovimientoService.class
+com\devsu\account\infrastructure\adapter\output\persistence\MovimientoRepository.class
+com\devsu\account\domain\Movimiento.class
+com\devsu\account\infrastructure\adapter\input\web\ReporteController.class
+com\devsu\account\infrastructure\adapter\output\persistence\ClienteViewRepository.class
+com\devsu\account\infrastructure\messaging\ClienteEventConsumer.class
+com\devsu\account\domain\Cuenta.class
+com\devsu\account\infrastructure\adapter\input\web\MovimientoController.class
+com\devsu\account\infrastructure\messaging\ClienteEvent.class
+com\devsu\account\infrastructure\adapter\input\web\CuentaController.class
